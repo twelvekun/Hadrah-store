@@ -25,7 +25,11 @@
         <h3 class="text-lg font-semibold text-black">Riwayat Prediksi</h3>
         <p class="text-sm text-gray-500">{{ $predictions->total() }} prediksi ditemukan</p>
     </div>
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
     <a href="{{ route('predictions.index') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -77,8 +81,13 @@
                 </td>
                 <td class="px-6 py-4">
                     <div class="flex items-center space-x-2">
+<<<<<<< HEAD
                         <button onclick="viewPrediction({{ $prediction->id }})"
                                 class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+=======
+                        <button onclick="viewPrediction({{ $prediction->id }})" 
+                                class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" 
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
                                 title="Lihat Detail">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -157,7 +166,11 @@ function closeModal() {
 async function viewPrediction(id) {
     const modal = document.getElementById('detailModal');
     const content = document.getElementById('modalContent');
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
     modal.classList.remove('hidden');
     content.innerHTML = `
         <div class="text-center py-8">
@@ -165,11 +178,19 @@ async function viewPrediction(id) {
             <p class="mt-2 text-gray-600">Memuat data...</p>
         </div>
     `;
+<<<<<<< HEAD
 
     try {
         const response = await fetch(`/predictions/show/${id}`);
         const data = await response.json();
 
+=======
+    
+    try {
+        const response = await fetch(`/predictions/show/${id}`);
+        const data = await response.json();
+        
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
         renderDetailContent(data);
     } catch (error) {
         content.innerHTML = `
@@ -189,11 +210,19 @@ function formatMonthLabel(dateStr) {
 
 function renderDetailContent(data) {
     const content = document.getElementById('modalContent');
+<<<<<<< HEAD
 
     const predictedValues = data.predicted_values || [];
     const labels = predictedValues.map(v => formatMonthLabel(v.date));
     const values = predictedValues.map(v => v.predicted);
 
+=======
+    
+    const predictedValues = data.predicted_values || [];
+    const labels = predictedValues.map(v => formatMonthLabel(v.date));
+    const values = predictedValues.map(v => v.predicted);
+    
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
     content.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <div class="bg-blue-50 p-4 rounded-lg">
@@ -213,12 +242,20 @@ function renderDetailContent(data) {
                 <p class="text-lg font-bold text-yellow-700">${Number(data.rmse).toFixed(2)}</p>
             </div>
         </div>
+<<<<<<< HEAD
 
+=======
+        
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
         <div class="mb-6">
             <h4 class="font-semibold mb-3">Grafik Prediksi</h4>
             <canvas id="detailChart" height="100"></canvas>
         </div>
+<<<<<<< HEAD
 
+=======
+        
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
         <div>
             <h4 class="font-semibold mb-3">Tabel Prediksi</h4>
             <div class="overflow-x-auto">
@@ -240,17 +277,29 @@ function renderDetailContent(data) {
                 </table>
             </div>
         </div>
+<<<<<<< HEAD
 
+=======
+        
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
         <div class="mt-4 text-xs text-gray-500">
             <p>Dibuat pada: ${data.created_at}</p>
             <p class="mt-1">Formula: y = ${Number(data.intercept).toFixed(2)} + ${Number(data.slope).toFixed(2)}x</p>
         </div>
     `;
+<<<<<<< HEAD
 
     // Render chart
     const ctx = document.getElementById('detailChart').getContext('2d');
     if (detailChart) detailChart.destroy();
 
+=======
+    
+    // Render chart
+    const ctx = document.getElementById('detailChart').getContext('2d');
+    if (detailChart) detailChart.destroy();
+    
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
     detailChart = new Chart(ctx, {
         type: 'line',
         data: {

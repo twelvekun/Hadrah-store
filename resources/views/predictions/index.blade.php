@@ -147,6 +147,7 @@
 
 <div class="mt-6 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
     <h3 class="font-semibold text-blue-900 mb-3">Tentang Prediksi Penjualan</h3>
+<<<<<<< HEAD
         <div class="mt-4 pt-3 border-t border-blue-200">
             <p><strong>Tujuan Prediksi (<span id="text-dynamic-horizon" class="font-bold text-blue-700">12</span> Bulan):</strong></p>
             <div class="mt-1">
@@ -164,6 +165,24 @@
                 Keterangan menunjukkan tren naik/turun untuk membantu pengambilan keputusan.
             </p>
         </div>
+=======
+    <div class="mt-4 pt-3 border-t border-blue-200">
+        <p><strong>Prediksi (<span id="text-dynamic-horizon" class="font-bold text-blue-700"></span> Bulan):</strong></p>
+    <div class="mt-1">
+    Prediksi penjualan ini digunakan untuk <strong>menentukan kebutuhan bahan baku pembuatan produk di masa mendatang</strong>.
+    Dengan mengetahui estimasi penjualan <span id="text-dynamic-horizon-2" class="font-bold text-blue-700"></span> bulan ke depan berdasarkan tren riwayat penjualan <span id="text-dynamic-horizon-3" class="font-bold text-blue-700"></span> bulan sebelumnya sebagai berikut:
+
+    <ul id="dynamic-prediction-list" class="list-disc ml-6 my-3 space-y-1 text-gray-800 bg-white p-4 rounded-lg border border-blue-100 hidden"></ul>
+
+    manajemen dapat merencanakan pengadaan bahan baku secara optimal, menghindari kekurangan stok, dan meminimalkan biaya penyimpanan yang berlebihan.
+</div>
+    </div>
+    <div class="mt-3 pt-3 border-t border-blue-200">
+        <p class="text-xs text-gray-500">
+            <strong>Catatan:</strong> Persentase dihitung berdasarkan perubahan dari bulan sebelumnya.
+            Keterangan menunjukkan tren naik/turun untuk membantu pengambilan keputusan.
+        </p>
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
     </div>
 </div>
 
@@ -376,10 +395,21 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Fungsi untuk merender list dinamis ke bawah pada kotak penjelasan
+<<<<<<< HEAD
+=======
+   // Fungsi untuk merender list dinamis ke bawah pada kotak penjelasan
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
     function renderExplanation(selectedHorizon, actualSeries, predictedSeries) {
         document.getElementById('text-dynamic-horizon').textContent = selectedHorizon;
         document.getElementById('text-dynamic-horizon-2').textContent = selectedHorizon;
 
+<<<<<<< HEAD
+=======
+        // --- INI YANG BERUBAH: Menggunakan selectedHorizon ---
+        document.getElementById('text-dynamic-horizon-3').textContent = selectedHorizon;
+        // -----------------------------------------------------
+
+>>>>>>> 574821a7717e336f81440655c7bb005a06aeefb3
         const listContainer = document.getElementById('dynamic-prediction-list');
         listContainer.innerHTML = '';
 
