@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 class LinearRegressionService
@@ -35,24 +36,27 @@ class LinearRegressionService
         $slope = $num / $den;
         $intercept = $meanY - $slope * $meanX;
 
-        $ssRes = 0.0; $ssTot = 0.0;
-for ($i = 0; $i < $n; $i++) {
-    $yhat = $intercept + $slope * $x[$i];
-    $res = $y[$i] - $yhat;
-    $ssRes += $res * $res;
-    $ssTot += ($y[$i] - $meanY) * ($y[$i] - $meanY);
-}
+        $ssRes = 0.0;
+        $ssTot = 0.0;
+        for ($i = 0; $i < $n; $i++) {
+            $yhat = $intercept + $slope * $x[$i];
+            $res = $y[$i] - $yhat;
+            $ssRes += $res * $res;
+            $ssTot += ($y[$i] - $meanY) * ($y[$i] - $meanY);
+        }
 
-$r2 = ($ssTot == 0.0) ? null : (1 - $ssRes / $ssTot);
-$rmse = sqrt($ssRes / $n);
+        $r2 = ($ssTot == 0.0) ? null : (1 - $ssRes / $ssTot);
+        $rmse = sqrt($ssRes / $n);
 
-return [
-    'n' => $n,
-    'slope' => $slope,
-    'intercept' => $intercept,
-    'predict' => function($xval) use ($slope, $intercept) { return $intercept + $slope * $xval; },
-    'r2' => $r2,
-    'rmse' => $rmse,
-];
+        return [
+            'n' => $n,
+            'slope' => $slope,
+            'intercept' => $intercept,
+            'predict' => function ($xval) use ($slope, $intercept) {
+                return $intercept + $slope * $xval;
+            },
+            'r2' => $r2,
+            'rmse' => $rmse,
+        ];
     }
 }

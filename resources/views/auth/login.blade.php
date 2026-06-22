@@ -5,21 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login - Hadrah Store</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        body {
+            background:
+                radial-gradient(circle at top, rgba(255,255,255,0.95) 0%, rgba(243,244,246,1) 45%, rgba(229,231,235,1) 100%);
+        }
+    </style>
 </head>
-<body class="antialiased">
-    <div class="min-h-screen flex">
-        <!-- Tampilan Kiri-->
-        <div class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
-            <div class="max-w-md w-full">
-                <!-- Login Form -->
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold mb-2">Selamat Datang</h2>
-                    <p class="text-gray-600">Silakan login terlebih dahulu untuk mengakses Manajemen Inventory </p>
-                </div>
+<body class="min-h-screen antialiased">
+    <div class="min-h-screen flex flex-col items-center justify-center px-4 py-10">
+
+        <div class="w-full max-w-md">
+            <div class="bg-white/90 backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.12)] border border-gray-200 rounded-2xl p-8 md:p-10">
+
+                <div class="text-center mb-8">
+    <div class="flex justify-center mb-4">
+        <div class="w-16 h-1 rounded-full bg-green-600"></div>
+    </div>
+    <h2 class="text-xl md:text-2xl font-extrabold text-gray-900 leading-relaxed tracking-wide">
+        PREDIKSI PENJUALAN <br>
+        HADRAH STORE LAMONGAN
+    </h2>
+    <p class="mt-3 text-sm text-gray-500">
+        Sistem Prediksi Penjualan
+    </p>
+    <div class="flex justify-center mt-4">
+        <div class="w-20 h-1 bg-green-600 rounded-full"></div>
+    </div>
+</div>>
 
                 @if ($errors->any())
-                    <div class="bg-red-50 border-2 border-red-500 text-red-700 px-4 py-3 rounded-lg mb-6">
-                        <ul class="list-disc list-inside text-sm">
+                    <div class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-700">
+                        <ul class="list-disc list-inside text-sm space-y-1">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
                             @endforeach
@@ -29,76 +47,55 @@
 
                 <form method="POST" action="{{ route('login') }}" class="space-y-5">
                     @csrf
-                    
+
                     <div>
-                        <label for="email" class="block text-sm font-semibold mb-2">Email</label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            name="email" 
+                        <label for="email" class="mb-2 block text-sm font-medium text-gray-700">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
                             value="{{ old('email') }}"
-                            required 
+                            required
                             autofocus
-                            class="input-field"
                             placeholder="Masukkan email Anda"
+                            class="block w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-green-500 focus:ring-4 focus:ring-green-100"
                         >
                     </div>
 
                     <div>
-                        <label for="password" class="block text-sm font-semibold mb-2">Password</label>
-                        <input 
-                            type="password" 
-                            id="password" 
-                            name="password" 
+                        <label for="password" class="mb-2 block text-sm font-medium text-gray-700">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
                             required
-                            class="input-field"
                             placeholder="Masukkan password Anda"
+                            class="block w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-green-500 focus:ring-4 focus:ring-green-100"
                         >
                     </div>
 
                     <div class="flex items-center justify-between">
-                        <label class="flex items-center">
-                            <input type="checkbox" name="remember" class="rounded border-2 border-black text-black focus:ring-black">
-                            <span class="ml-2 text-sm text-gray-600">Ingat saya</span>
+                        <label class="flex items-center gap-2">
+                            <input
+                                type="checkbox"
+                                name="remember"
+                                class="h-4 w-4 rounded border-gray-300 text-green-600 focus:ring-green-500"
+                            >
+                            <span class="text-sm text-gray-600">Ingat saya</span>
                         </label>
-                        <a href="#" class="text-sm font-semibold text-black hover:underline">Lupa password?</a>
+
+                        <a href="#" class="text-sm font-medium text-green-700 hover:text-green-800 hover:underline">
+                            Lupa password?
+                        </a>
                     </div>
 
-                    <button type="submit" class="btn-primary w-full text-base py-3">
+                    <button
+                        type="submit"
+                        class="w-full rounded-xl bg-green-600 px-4 py-3.5 font-semibold text-white shadow-md transition hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-200"
+                    >
                         Login
                     </button>
                 </form>
-
-                <!-- HAK CIPTA -->
-                <div class="mt-8 p-4 bg-bone-100 border-2 border-bone-300 rounded-lg">
-                    <p class="text-xs font-semibold text-gray-700 mb-2">Perhatian:</p>
-                    <div class="space-y-2 text-xs text-gray-600">
-                        <p><span class="text-black">Manajemen Inventory ini dibuat untuk memudahkan pengguna UMKM untuk mengelola bisnis skala kecil</span></p>
-                        <p><span class="font-semibold text-black">Segala sesuatu Tindakan yang Ilegal akan dikenakan Hukum  sesuia dengan Undang Undang yang Berlaku</span></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Tampilan Kanan -->
-        <div class="hidden lg:flex lg:w-1/2 bg-white items-center justify-center p-12 relative overflow-hidden">
-            <!-- Decorative Elements -->
-            <div class="absolute top-0 right-0 w-64 h-64 bg-bone-700 rounded-full opacity-10 -mr-32 -mt-32"></div>
-            <div class="absolute bottom-0 left-0 w-96 h-96 bg-bone-600 rounded-full opacity-10 -ml-48 -mb-48"></div>
-            
-            <!-- Content -->
-            <div class="relative z-10 text-center max-w-lg">
-                <!-- Illustration Placeholder -->
-                <div class="mb-8">
-                    <img src="{{ asset('img/login.png') }}" class="w-full h-64 object-contain" alt="Logo Universitas Islam Lamongan">
-                    </img>
-                </div>
-                <h2 class="text-3xl font-bold mb-4">
-                    Hadrah Store Lamongan
-                </h2>
-                <p class="text-neutral-800 text-lg mb-6">
-                    Sistem ini adalah Manajemen Inventory resmi dari toko Hadrah Store Lamongan dengan fitur prediksi penjualan, laporan lengkap, dan role-based access control.
-                </p>
             </div>
         </div>
     </div>

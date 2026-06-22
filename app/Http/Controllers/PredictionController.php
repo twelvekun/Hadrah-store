@@ -25,39 +25,48 @@ class PredictionController extends Controller
             }
 
             // Ambil histori penjualan, digroup per bulan
-            $sales = Sale::where('product_id', $productId)
+            $allSales = Sale::where('product_id', $productId)
                 ->whereNotNull('sale_date')
                 ->selectRaw('DATE_FORMAT(sale_date, "%Y-%m-01") as month, SUM(jumlah) as total')
                 ->groupBy('month')
                 ->orderBy('month', 'asc')
                 ->get();
 
-            if ($sales->count() < 2) {
+            if ($allSales->count() < 2) {
                 return response()->json(['error' => 'Butuh minimal 2 bulan data penjualan.'], 422);
             }
 
-            // actual series untuk chart
-            $actualSeries = $sales->map(function ($r) {
+            // ✅ PERBAIKAN: ambil $horizon bulan terakhir sebagai dasar model regresi.
+            // Collection tidak punya method takeLast() — gunakan slice() dengan offset
+            // negatif (perilaku sama seperti array_slice), lalu values() untuk
+            // re-index keys agar last()/pluck() di bawah berperilaku konsisten.
+            $sales = $allSales->slice(-$horizon)->values();
+
+            if ($sales->count() < 2) {
+                return response()->json(['error' => 'Data historis tidak cukup untuk horizon yang dipilih.'], 422);
+            }
+
+            // actual series untuk chart — tampilkan SEMUA data historis di grafik
+            $actualSeries = $allSales->map(function ($r) {
                 return [
-                    'date' => (string) $r->month,
+                    'date'   => (string) $r->month,
                     'actual' => (float) $r->total,
                 ];
             })->values();
 
-            // X = 1..n, Y = total per bulan
+            // X = 1..n, Y = total per bulan — hanya dari data yang dipilih (sesuai horizon)
             $x = range(1, $sales->count());
             $y = $sales->pluck('total')->map(fn ($v) => (float) $v)->toArray();
 
             $model = LinearRegressionService::fit($x, $y);
 
-            $lastX = count($x);
+            $lastX    = count($x);
             $lastDate = Carbon::parse($sales->last()->month);
 
-            // Prediksi 12 bulan ke depan mulai dari startYear
-            $predictedSeries = [];
-            $targetStart = Carbon::create($startYear, 1, 1)->startOfMonth();
+            // Prediksi ke depan mulai dari startYear
+            $predictedSeries  = [];
+            $targetStart      = Carbon::create($startYear, 1, 1)->startOfMonth();
 
-            // hitung jarak bulan dari bulan terakhir histori ke Januari startYear
             $monthsAheadStart = 1;
             if ($targetStart->greaterThan($lastDate)) {
                 $monthsAheadStart = $lastDate->diffInMonths($targetStart);
@@ -67,11 +76,11 @@ class PredictionController extends Controller
             }
 
             for ($i = 0; $i < $horizon; $i++) {
-                $futureX = $lastX + $monthsAheadStart + $i;
+                $futureX    = $lastX + $monthsAheadStart + $i;
                 $futureDate = $targetStart->copy()->addMonths($i)->toDateString();
 
                 $predictedSeries[] = [
-                    'date' => $futureDate,
+                    'date'      => $futureDate,
                     'predicted' => round(($model['predict'])($futureX), 2),
                 ];
             }
@@ -92,11 +101,11 @@ class PredictionController extends Controller
                         'start_year' => $startYear,
                     ],
                     [
-                        'horizon' => $horizon,
-                        'slope' => $model['slope'],
-                        'intercept' => $model['intercept'],
-                        'r2' => $model['r2'],
-                        'rmse' => $model['rmse'],
+                        'horizon'          => $horizon,
+                        'slope'            => $model['slope'],
+                        'intercept'        => $model['intercept'],
+                        'r2'               => $model['r2'],
+                        'rmse'             => $model['rmse'],
                         'predicted_values' => $predictedSeries,
                     ]
                 );
@@ -104,14 +113,15 @@ class PredictionController extends Controller
 
             return response()->json([
                 'saved_prediction_id' => $savedPrediction->id,
-                'product' => $product ? ['id' => $product->id, 'name' => $product->name] : null,
-                'n_observations' => $model['n'] ?? count($x),
-                'slope' => $model['slope'],
-                'intercept' => $model['intercept'],
-                'r2' => round($model['r2'], 4),
-                'rmse' => round($model['rmse'], 4),
-                'actual_series' => $actualSeries,
-                'predicted_series' => $predictedSeries,
+                'product'             => $product ? ['id' => $product->id, 'name' => $product->name] : null,
+                'n_observations'      => $model['n'] ?? count($x),
+                'horizon'             => $horizon,
+                'slope'               => $model['slope'],
+                'intercept'           => $model['intercept'],
+                'r2'                  => $model['r2'] !== null ? round($model['r2'], 4) : null,
+                'rmse'                => round($model['rmse'], 4),
+                'actual_series'       => $actualSeries,
+                'predicted_series'    => $predictedSeries,
             ], 200);
 
         } catch (\Throwable $e) {

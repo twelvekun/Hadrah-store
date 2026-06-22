@@ -32,7 +32,10 @@ Route::middleware(['auth'])->group(function () {
     // Admin Only Routes
     Route::middleware(['role:admin'])->group(function () {
         Route::get('/predictions/data/{id}', [PredictionController::class, 'predictByProduct'])->name('predictions.data');
-       Route::get('/predictions', [PredictionController::class, 'index'])->name('predictions.index');
+        Route::get('/predictions', [PredictionController::class, 'index'])->name('predictions.index');
+        Route::get('/predictions/history', [PredictionController::class, 'history'])->name('predictions.history');
+        Route::get('/predictions/show/{id}', [PredictionController::class, 'show'])->name('predictions.show');
+        Route::delete('/predictions/{id}', [PredictionController::class, 'destroy'])->name('predictions.destroy');
     });
 
     // Dashboard API for charts
@@ -48,7 +51,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/sales/export', [SaleController::class, 'export'])->name('sales.export');
         Route::post('/sales/import', [SaleController::class, 'import'])->name('sales.import');
         Route::get('/sales/template/download', [SaleController::class, 'downloadTemplate'])->name('sales.template');
-        
+
         // Resource routes
         Route::resource('sales', SaleController::class);
     });
